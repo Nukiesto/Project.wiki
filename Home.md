@@ -1,1 +1,1 @@
-Welcome to the Project wiki!
+Данная страница является главной в вики
