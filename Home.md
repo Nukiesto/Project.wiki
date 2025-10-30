@@ -1,6 +1,6 @@
 # Project - Главная
 
-![Logo](wiki/logo.png)
+![Logo](wiki/icon.png)
 
 > **Примечание:** помести файл `logo.png` в корень репозитория рядом с этой вики, или замени путь на нужный (`docs/logo.png`, `assets/logo.png` и т.п.).
 
