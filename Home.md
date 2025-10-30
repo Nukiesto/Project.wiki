@@ -45,48 +45,12 @@ dotnet test
 
 ## Graphviz диаграмма (DOT)
 
-Ниже — простая диаграмма, иллюстрирующая поток CI: от коммита до артефактов тестов.
-
-Сохраните блок в файл `ci_flow.dot` и сгенерируйте изображение командой `dot -Tpng ci_flow.dot -o ci_flow.png`.
-
-```dot
-digraph CI_Flow {
-  rankdir=LR;
-  node [shape=box, style=rounded];
-
-  Commit [label="Commit / Push"];
-  Checkout [label="Checkout repository"];
-  SetupDotnet [label="Setup .NET SDK"];
-  Restore [label="dotnet restore"];
-  Build [label="dotnet build"];
-  Test [label="dotnet test (NUnit)"];
-  Upload [label="Upload test artifacts"];
-  Badge [label="Status Badge"];
-
-  Commit -> Checkout -> SetupDotnet -> Restore -> Build -> Test -> Upload;
-  Upload -> Badge [style=dashed];
-}
-```
-
----
-
-## Файлы в репозитории (рекомендации)
-
-- `Project/TestWorkFlow/TestWorkFlow.csproj` — csproj проекта с тестами.
-- `Project/TestWorkFlow/MySpecificTest.cs` — тестовый файл (NUnit).
-- `ci/` — (опционально) дополнительные CI-скрипты.
-- `logo.png` — логотип проекта (отображается в вики).
-- `docs/ci_flow.dot` — файл с Graphviz-диаграммой (опционально).
-
----
-
-## Дополнительно
-
-Если хочешь, могу:
-- Вставить реальный логотип (скинь файл или путь).
-- Сгенерировать PNG/SVG из Graphviz и положить в `docs/`.
-- Добавить бейджи статуса (GitHub Actions) и ссылку на артефакты.
-
----
-
-*Сделано автоматически — редактируй вики по своему вкусу.*
+```mermaid
+flowchart LR
+    Commit["Commit / Push"] --> Checkout["Checkout repository"]
+    Checkout --> SetupDotnet["Setup .NET SDK"]
+    SetupDotnet --> Restore["dotnet restore"]
+    Restore --> Build["dotnet build"]
+    Build --> Test["dotnet test (NUnit)"]
+    Test --> Upload["Upload test artifacts"]
+    Upload -.-> Badge["Status Badge"]
