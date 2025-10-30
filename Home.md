@@ -17,7 +17,7 @@
 
 ---
 
-## Используемая программа
+## Используемые инструменты
 
 - **Unity:** — *Игровой движок использовался для непосредственной разработки приложения*
 - **JetBrains Rider** - **IDE - использовалась для написания кода на C#**
@@ -25,10 +25,9 @@
 
 ---
 
-## Быстрый старт
+## Ссылка на проект в Figma
 
-1. Убедись, что в системе установлен .NET SDK (рекомендуется 8.0).
-2. Перейди в папку проекта:
+
 
 ```bash
 cd Project/TestWorkFlow
@@ -43,14 +42,19 @@ dotnet test
 
 ---
 
-## Graphviz диаграмма (DOT)
+## Диаграмма
 
 ```mermaid
-flowchart LR
-    Commit["Commit / Push"] --> Checkout["Checkout repository"]
-    Checkout --> SetupDotnet["Setup .NET SDK"]
-    SetupDotnet --> Restore["dotnet restore"]
-    Restore --> Build["dotnet build"]
-    Build --> Test["dotnet test (NUnit)"]
-    Test --> Upload["Upload test artifacts"]
-    Upload -.-> Badge["Status Badge"]
+flowchart TD
+    Start["Запуск Unity (Player или Editor)"] --> Init["Инициализация проекта"]
+    Init --> LoadScene["Загрузка начальной сцены (Scene)"]
+    LoadScene --> Awake["Вызов Awake() в скриптах"]
+    Awake --> StartMethod["Вызов Start() в скриптах"]
+    StartMethod --> UpdateLoop["Игровой цикл (Update, FixedUpdate, LateUpdate)"]
+    UpdateLoop --> Render["Рендеринг кадров"]
+    Render --> Input["Обработка ввода игрока"]
+    Input --> UpdateLoop
+    UpdateLoop --> Physics["Физика (FixedUpdate)"]
+    Physics --> UpdateLoop
+    UpdateLoop --> CheckExit["Проверка выхода / завершения приложения"]
+    CheckExit --> End["Выход из приложения"]
