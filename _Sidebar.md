@@ -1,1 +1,1 @@
-Test
+This a sidebar of wiki
